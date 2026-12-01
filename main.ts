@@ -7,8 +7,12 @@ const output = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 const postFile = join(repository, "POST.json");
 
 const post = JSON.parse(readFileSync(postFile, "utf8")) as { url?: unknown };
-if (typeof post.url !== "string" || !/^https?:\/\/(?:www\.)?(?:x|twitter)\.com\/[^/]+\/status\/\d+$/.test(post.url)) {
+const postUrl = typeof post.url === "string" ? post.url.trim() : "";
+if (!/^https?:\/\/(?:www\.)?(?:x|twitter)\.com\/[^/]+\/status\/\d+$/.test(postUrl)) {
   throw new Error("POST.json must contain a public X status URL");
+}
+if (postUrl !== post.url) {
+  throw new Error("POST.json URL must not contain surrounding whitespace");
 }
 
 mkdirSync(output, { recursive: true });
