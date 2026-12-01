@@ -1,0 +1,5 @@
+.env
+.makefun-kit/
+out/
+artifacts/
+transcripts.tar.gz
